@@ -15,8 +15,8 @@ def placed(o):
     s = o.Shape.copy(); s.Placement = o.getGlobalPlacement(); return s
 
 def write_closed(shape, path):
-    """Mesh finely, coarsening only until the mesh is closed: the tactor STEP's finger cup solid is invalid and
-    leaves holes (a big false opening in renders) at 0.01 mm deflection."""
+    """Mesh finely, coarsening only until the mesh is closed: an invalid STEP solid can leave holes (a big false
+    opening in renders) at 0.01 mm deflection."""
     for ld, ad in ((0.01, 0.05), (0.02, 0.1), (0.05, 0.2)):
         m = MeshPart.meshFromShape(Shape=shape, LinearDeflection=ld, AngularDeflection=ad, Relative=False)
         if m.isSolid(): break
